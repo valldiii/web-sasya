@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Salsaa 💌</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+  overflow:hidden;
+}
+
+/* LOCK */
+#lockScreen{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(#ff9ecf,#ffe6f2);
+}
+
+#lockScreen input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin:10px;
+}
+
+#lockScreen button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+
+/* SLIDE */
+.slide{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.slide.active{
+  display:flex;
+  animation:zoomIn 1s;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  background:#ff4d88;
+  color:white;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+img{
+  width:250px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  margin-top:20px;
+}
+
+/* PANDA WALK */
+.panda-walk{
+  position:absolute;
+  bottom:60px;
+  left:-100px;
+  font-size:70px;
+  animation:walkAcross 6s linear forwards;
+}
+
+.flower{
+  position:absolute;
+  right:-20px;
+  top:20px;
+  font-size:30px;
+  animation:flowerMove 1s infinite alternate;
+}
+
+@keyframes walkAcross{
+  0%{left:-100px;}
+  100%{left:40%;}
+}
+
+@keyframes flowerMove{
+  0%{transform:rotate(-10deg);}
+  100%{transform:rotate(10deg);}
+}
+
+/* JUMP */
+.jump{
+  animation:jump 0.5s infinite alternate;
+}
+
+@keyframes jump{
+  from{transform:translateY(0);}
+  to{transform:translateY(-20px);}
+}
+
+/* TYPING */
+#typedText{
+  font-size:18px;
+  max-width:500px;
+  white-space:pre-line;
+}
+
+/* RESULT */
+#yesResult{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  text-align:center;
+}
+
+.loveText{
+  font-size:32px;
+  color:#ff4d88;
+  animation:pop 1s forwards;
+}
+
+@keyframes pop{
+  from{transform:scale(0);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0.8);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lockScreen">
+  <h2>🔐 Kunci Hati</h2>
+  <input type="password" id="password" placeholder="Masukkan password">
+  <button onclick="checkPassword()">Buka Hati</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div id="slides">
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+  <h2>Haloo Sallsaa, my little princess 🤍</h2>
+  <div class="panda-walk">
+    🐼
+    <div class="flower">🌸</div>
+  </div>
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- SLIDE 2 FOTO 1 -->
+<div class="slide" id="slide2">
+  <h2>Lucu banget kamu disini 🤍</h2>
+  <img src="foto1.jpg">
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- SLIDE 3 FOTO 2 -->
+<div class="slide" id="slide3">
+  <h2>Aku suka banget foto ini 🥹</h2>
+  <img src="foto2.jpg">
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- SLIDE 4 FOTO 3 -->
+<div class="slide" id="slide4">
+  <h2>My favorite one 💕</h2>
+  <img src="foto3.jpg">
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- SLIDE 5 TEKS -->
+<div class="slide" id="slide5">
+  <p id="typedText"></p>
+  <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- SLIDE 6 YES NO -->
+<div class="slide" id="slide6">
+  <h2>Will you stay with me forever? 💍</h2>
+  <div id="buttons">
+    <button onclick="yesClick()">YES 💖</button>
+    <button id="noBtn" onclick="moveNo()">NO</button>
+  </div>
+</div>
+
+</div>
+
+<!-- RESULT -->
+<div id="yesResult">
+  <div id="pandaYes" style="font-size:80px;">🐼💍</div>
+  <h2>Salsaa pilih YES 💕</h2>
+  <div class="loveText">I love you my litle princess salsaa 🤍</div>
+</div>
+
+<script>
+let current=1;
+const totalSlides=6;
+
+function checkPassword(){
+  if(document.getElementById("password").value==="171225"){
+    document.getElementById("lockScreen").style.display="none";
+    startMusic();
+  }else{
+    alert("Password salah!");
+  }
+}
+
+function nextSlide(){
+  document.getElementById("slide"+current).classList.remove("active");
+  current++;
+  document.getElementById("slide"+current).classList.add("active");
+
+  if(current===5){ typeText(); }
+}
+
+const text=`Haloo Sallsaa 🤍
+Happy valentine yaaw walaupun kita hts hhh, 
+tapi gpp gasiii nantii jgaa kitaa pacaran (moga aja yaa 😭) hahaha.
+
+Thanks yaa udh hidup di dunia yg sama, 
+gatau kenapa tapi akuuu bahagia bisaa kenal kamuu yaa walaupun kamuu sering buat akuu ovt, betee,amaa sering ngilng ngilng gajelas kek hantuu, 
+tapi gapapaa lah yaw.
+
+Ituu ajaa keknya pening akuu mikirin kata katanya 😭💕
+
+Happy valentine yaa...
+Aku sayang kamu
+Love you moree 💕`;
+
+let i=0;
+function typeText(){
+  const el=document.getElementById("typedText");
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,35);
+    }
+  }
+  typing();
+}
+
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+function yesClick(){
+  document.getElementById("slides").style.display="none";
+  document.getElementById("yesResult").style.display="flex";
+  document.getElementById("pandaYes").classList.add("jump");
+}
+
+function startMusic(){
+  const music=document.getElementById("bgMusic");
+  music.volume=0;
+  music.play();
+  let vol=0;
+  const fade=setInterval(()=>{
+    if(vol<1){
+      vol+=0.05;
+      music.volume=vol;
+    }else{
+      clearInterval(fade);
+    }
+  },200);
+}
+</script>
+
+</body>
+</html>
